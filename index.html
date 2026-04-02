@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>제이비클럽 (JB Club) - 비즈니스 네트워크</title>
+    
+    <!-- Open Graph for KakaoTalk & Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="제이비클럽 (JB Club)">
+    <meta property="og:description" content="회원 간의 우의와 사업 번창을 위한 상호 협력의 장, 제이비클럽에 오신 것을 환영합니다.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80">
+    <meta property="og:url" content="https://jbclub.co.kr">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Google Fonts (Pretendard) -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+
+    <style>
+        /* Base Variables */
+        :root {
+            --navy-dark: #0F2027;
+            --navy-base: #203A43;
+            --gold-light: #FBF5B7;
+            --gold-base: #BF953F;
+            --gold-dark: #AA771C;
+        }
+
+        /* Typography & Layout Rules */
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+            font-size: 17px;
+            line-height: 1.65;
+            letter-spacing: 0.02em;
+            background-color: #F8F9FA;
+            color: #333333;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6, .heading-text {
+            letter-spacing: -0.02em;
+            color: var(--navy-dark);
+            font-weight: 700;
+        }
+
+        /* Safe Area Padding for Mobile */
+        .container-safe {
+            padding-left: 24px;
+            padding-right: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Section Watermark Style */
+        .watermark-bg {
+            position: relative;
+            overflow: hidden;
+        }
+        .watermark-bg::before {
+            content: '제이비클럽';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg); /* 사선 배치 */
+            font-size: clamp(6rem, 18vw, 20rem); /* 화면 크기에 맞게 반응형 축소/확대 */
+            font-weight: 900;
+            color: rgba(15, 32, 39, 0.03); /* 매우 희미한 네이비 톤 */
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.02); /* 부드러운 음영 효과 */
+            z-index: 0;
+            pointer-events: none; /* 클릭 방해 금지 */
+            white-space: nowrap;
+            user-select: none;
+            letter-spacing: -0.05em;
+        }
+
+        /* Touch Targets */
+        .btn-touch {
+            min-height: 48px;
+            padding: 15px 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+        }
+
+        /* Gradients */
+        .bg-gradient-navy {
+            background: linear-gradient(135deg, var(--navy-dark), var(--navy-base));
+        }
+        
+        .bg-gradient-gold {
+            background: linear-gradient(135deg, var(--gold-base), var(--gold-dark));
+        }
+
+        .text-gradient-gold {
+            background: linear-gradient(135deg, var(--gold-base), var(--gold-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Premium Card Style */
+        .premium-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px -10px rgba(15, 32, 39, 0.08);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            background: rgba(15, 32, 39, 0.85);
+            backdrop-filter: blur(4px);
+        }
+        
+        .modal-content {
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        
+        /* Hide scrollbar for clean UI but keep functionality */
+        .modal-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .modal-content::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-md z-40 border-b border-gray-100 shadow-sm">
+        <div class="container-safe flex items-center justify-between h-16 md:h-20">
+            <!-- Logo Section -->
+            <a href="#" class="flex items-center gap-2" aria-label="제이비클럽 홈으로 가기">
+                <img id="main-logo" src="image_7a8360.png" alt="제이비클럽 로고" class="h-8 md:h-10 w-auto object-contain">
+                <span id="fallback-logo" class="hidden text-xl md:text-2xl font-bold tracking-tighter text-[#0F2027]">JB Club</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-gray-700">
+                <a href="#about" class="hover:text-[#BF953F] transition-colors">클럽 소개</a>
+                <a href="#leadership" class="hover:text-[#BF953F] transition-colors">운영진</a>
+                <a href="#activities" class="hover:text-[#BF953F] transition-colors">활동 및 혜택</a>
+                <a href="#contact" class="hover:text-[#BF953F] transition-colors">문의하기</a>
+            </nav>
+
+            <!-- Download Button -->
+            <button id="downloadBtn" class="flex items-center gap-2 text-gray-500 hover:text-[#0F2027] transition-colors p-2" aria-label="HTML 소스 다운로드" title="페이지 HTML 다운로드">
+                <i class="ph ph-download-simple text-2xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-24 pb-20 md:pt-40 md:pb-32 flex items-center justify-center text-center min-h-[60vh] md:min-h-[70vh]">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80" alt="비즈니스 빌딩 배경" class="w-full h-full object-cover object-center">
+            <!-- White 85% Overlay -->
+            <div class="absolute inset-0 bg-white/85"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="container-safe relative z-10 flex flex-col items-center">
+            <div class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-gradient-navy text-white text-sm font-semibold mb-6 shadow-md">
+                Jeonbuk Business Club
+            </div>
+            <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold text-[#0F2027] mb-6 leading-tight break-keep">
+                제이비클럽과 함께하는<br class="hidden md:block"> 비즈니스 네트워크
+            </h1>
+            <p class="text-lg md:text-xl text-gray-700 max-w-2xl break-keep">
+                회원 간의 우의와 사업 번창을 위한 상호 협력의 장,<br class="md:hidden"> 제이비클럽에 오신 것을 환영합니다.
+            </p>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-16 md:py-24 bg-[#F8F9FA] watermark-bg">
+        <div class="container-safe">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-4xl mb-4">클럽 소개</h2>
+                <div class="w-12 h-1 bg-gradient-gold mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <!-- Card 1 -->
+                <div class="premium-card p-8 flex flex-col items-center text-center">
+                    <div class="w-16 h-16 rounded-full bg-[#0F2027]/5 flex items-center justify-center text-[#BF953F] text-3xl mb-6">
+                        <i class="ph-fill ph-handshake"></i>
+                    </div>
+                    <h3 class="text-xl mb-3">설립 목적</h3>
+                    <p class="text-gray-600">회원 간 우의를 두텁게 하고, 모임의 발전과 회원의 사업 번창을 위한 상호 협력을 도모합니다.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="premium-card p-8 flex flex-col items-center text-center">
+                    <div class="w-16 h-16 rounded-full bg-[#0F2027]/5 flex items-center justify-center text-[#BF953F] text-3xl mb-6">
+                        <i class="ph-fill ph-medal"></i>
+                    </div>
+                    <h3 class="text-xl mb-3">핵심 자격</h3>
+                    <p class="text-gray-600">전북 지역에서 활동하는 각 분야별 최고의 1인자로 구성되며, 1업종당 1명씩만 가입이 가능합니다.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="premium-card p-8 flex flex-col items-center text-center">
+                    <div class="w-16 h-16 rounded-full bg-[#0F2027]/5 flex items-center justify-center text-[#BF953F] text-3xl mb-6">
+                        <i class="ph-fill ph-users-three"></i>
+                    </div>
+                    <h3 class="text-xl mb-3">소수 정예</h3>
+                    <p class="text-gray-600">클럽의 결속력과 원활한 소통을 위해 본 회의 정원은 최대 30명으로 엄격히 제한하여 운영합니다.</p>
+                </div>
+            </div>
+
+            <div class="premium-card bg-gradient-navy p-8 md:p-10 text-center text-white">
+                <p class="text-lg md:text-xl font-medium mb-8 break-keep">
+                    신규 회원은 운영위원회의 엄격한 자격 심사를 거쳐 가입됩니다.
+                </p>
+                <button id="openRulesBtn" class="btn-touch bg-white text-[#0F2027] font-bold border-2 border-[#BF953F] hover:bg-[#FBF5B7] transition-colors w-full md:w-auto shadow-lg">
+                    회칙 전문 보기
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section id="leadership" class="py-16 md:py-24 bg-white watermark-bg">
+        <div class="container-safe">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-4xl mb-4">2026 운영위원회 명단</h2>
+                <div class="w-12 h-1 bg-gradient-gold mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Leadership Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-5xl mx-auto">
+                <!-- President -->
+                <div class="premium-card p-6 text-center col-span-2 md:col-span-4 max-w-sm mx-auto w-full border-t-4 border-t-[#BF953F]">
+                    <h4 class="text-[#BF953F] font-bold mb-1">회장</h4>
+                    <p class="text-2xl heading-text">김윤정</p>
+                </div>
+                
+                <!-- Executives -->
+                <div class="premium-card p-6 text-center">
+                    <h4 class="text-gray-500 font-semibold mb-1">총무</h4>
+                    <p class="text-xl heading-text">박상민</p>
+                </div>
+                <div class="premium-card p-6 text-center">
+                    <h4 class="text-gray-500 font-semibold mb-1">재무</h4>
+                    <p class="text-xl heading-text">안인회</p>
+                </div>
+                <div class="premium-card p-6 text-center">
+                    <h4 class="text-gray-500 font-semibold mb-1">감사</h4>
+                    <p class="text-xl heading-text">&nbsp;</p>
+                </div>
+                <div class="premium-card p-6 text-center">
+                    <h4 class="text-gray-500 font-semibold mb-1">상조이사</h4>
+                    <p class="text-xl heading-text">최종현</p>
+                </div>
+                
+                <!-- Advisors -->
+                <div class="premium-card p-6 text-center col-span-2 md:col-span-4 max-w-md mx-auto w-full bg-gray-50/50">
+                    <h4 class="text-gray-500 font-semibold mb-2">고문</h4>
+                    <div class="flex items-center justify-center gap-12">
+                        <p class="text-xl heading-text">권충택</p>
+                        <p class="text-xl heading-text">김영호</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activity & Benefits Section -->
+    <section id="activities" class="py-16 md:py-24 bg-[#F8F9FA] watermark-bg">
+        <div class="container-safe">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-4xl mb-4">활동 및 복지 혜택</h2>
+                <div class="w-12 h-1 bg-gradient-gold mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Activity Info -->
+                <div class="premium-card p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <i class="ph-fill ph-calendar-check text-3xl text-[#203A43]"></i>
+                        <h3 class="text-2xl">모임 및 회비 안내</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="ph-bold ph-check text-[#BF953F] mt-1.5"></i>
+                            <div>
+                                <strong class="block text-[#0F2027]">정기 모임</strong>
+                                <span class="text-gray-600">매월 둘째 주 월요일 오후 6시 30분</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="ph-bold ph-check text-[#BF953F] mt-1.5"></i>
+                            <div>
+                                <strong class="block text-[#0F2027]">월 회비</strong>
+                                <span class="text-gray-600">30,000원 (매월 모임 당일까지 납부)</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="ph-bold ph-check text-[#BF953F] mt-1.5"></i>
+                            <div>
+                                <strong class="block text-[#0F2027]">신규 입회비</strong>
+                                <span class="text-gray-600">200,000원 (가입 당월 모임 당일 납부)</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Welfare Info -->
+                <div class="premium-card p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <i class="ph-fill ph-gift text-3xl text-[#203A43]"></i>
+                        <h3 class="text-2xl">회원 애경사 지원</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6 break-keep">
+                        회원의 직계 가족을 대상으로 모임 공금 차원의 애경사 지원 혜택을 제공합니다.
+                    </p>
+                    <div class="bg-gray-50 rounded-xl p-5 border border-gray-100">
+                        <div class="mb-4">
+                            <strong class="block text-lg text-[#0F2027] mb-1">지원 대상</strong>
+                            <span class="text-gray-600">회원 본인 자녀 (결혼 등 경사)<br>직계 가족 (장인, 장모, 시부, 시모 포함 애사)</span>
+                        </div>
+                        <div>
+                            <strong class="block text-lg text-[#0F2027] mb-1">지원 내용</strong>
+                            <span class="text-xl font-bold text-[#BF953F]">화환 + 조의금/축의금 200,000원 지급</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-24 bg-white watermark-bg">
+        <div class="container-safe">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-4xl mb-4">가입 문의 및 오시는 길</h2>
+                <div class="w-12 h-1 bg-gradient-gold mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-600">제이비클럽에 대한 궁금한 사항이 있으시면 언제든 연락주세요.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto space-y-8">
+                <!-- Action Buttons (Mobile Prominent) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <a href="tel:010-3680-8902" class="btn-touch bg-gradient-navy text-white text-lg w-full shadow-md hover:shadow-lg">
+                        <i class="ph-fill ph-phone-call text-2xl mr-3"></i>
+                        010-3680-8902
+                    </a>
+                    <a href="mailto:aih8902@naver.com" class="btn-touch border-2 border-[#203A43] text-[#203A43] bg-white text-lg w-full hover:bg-gray-50">
+                        <i class="ph-fill ph-envelope-simple text-2xl mr-3"></i>
+                        aih8902@naver.com
+                    </a>
+                </div>
+
+                <!-- Account Information Card -->
+                <div class="premium-card p-8 md:p-12 text-center bg-gray-50 border-t-4 border-t-[#0F2027]">
+                    <h3 class="text-xl text-gray-500 font-semibold mb-6">회비 납부 계좌 안내</h3>
+                    <div class="inline-flex items-center justify-center bg-white px-6 py-2 rounded-full border border-gray-200 mb-4 shadow-sm">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/KakaoBank_logo.svg/512px-KakaoBank_logo.svg.png" alt="카카오뱅크" class="h-5 mr-2 object-contain" onerror="this.style.display='none'">
+                        <span class="text-lg font-bold text-gray-800">카카오뱅크</span>
+                    </div>
+                    <div class="text-[26px] sm:text-3xl md:text-5xl font-black text-[#0F2027] tracking-tight sm:tracking-wider mb-4 font-mono whitespace-nowrap">
+                        3333-02-5063424
+                    </div>
+                    <div class="text-xl md:text-2xl text-gray-700">
+                        예금주 : <span class="font-bold">안인회 (재무)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0F2027] text-gray-400 py-10 text-center text-sm">
+        <div class="container-safe">
+            <p class="mb-2 text-white/80 font-medium">제이비클럽 (Jeonbuk Business Club)</p>
+            <p>© 2026 Jeonbuk Business Club. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Rules Modal -->
+    <div id="rulesModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div class="modal-overlay absolute inset-0 cursor-pointer" id="modalOverlay"></div>
+        <div class="modal-content relative bg-white w-full max-w-3xl rounded-2xl shadow-2xl flex flex-col">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between p-6 border-b border-gray-100 sticky top-0 bg-white z-10 rounded-t-2xl">
+                <h3 class="text-2xl font-bold text-[#0F2027]">제이비클럽 회칙</h3>
+                <button id="closeModalBtn" class="p-2 text-gray-400 hover:text-gray-800 transition-colors btn-touch" aria-label="닫기">
+                    <i class="ph ph-x text-2xl"></i>
+                </button>
+            </div>
+            <!-- Modal Body -->
+            <div class="p-6 md:p-8 space-y-8 text-gray-700 break-keep">
+                <p class="text-sm text-gray-500 text-right font-medium">제이비클럽 2026.04</p>
+
+                <div class="space-y-3">
+                    <h4 class="text-lg font-bold text-[#0F2027] border-b border-gray-100 pb-2">제 1 조 (총칙)</h4>
+                    <p><strong>1항 :</strong> 우리 모임의 명칭은 "제이비클럽"이라 칭한다.<br>
+                    <span class="text-gray-500 pl-2">- Jeonbuk Business Club, 약칭 JBC</span></p>
+                    <p><strong>2항 :</strong> 본 회는 회원간 우의를 두텁게 하고, 모임의 발전과 회원의 사업번창을 위한 상호 협력에 그 목적이 있다.</p>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-lg font-bold text-[#0F2027] border-b border-gray-100 pb-2">제 2 조 (회원)</h4>
+                    <p><strong>1항 (자격) :</strong> 전북 지역에서 활동하며 모든 업종으로 각 분야별 최고의 1인자 회원 자격을 갖는다. (각 업종 분야별 1명씩 중복업종 불가)로 한다.</p>
+                    <p><strong>2항 (가입 및 심사) :</strong> 신규 회원은 운영위원회의 자격 심사를 거쳐야 한다.</p>
+                    <p><strong>3항 (의무) :</strong> 본 회의 운영과 목적 달성을 위한 회원은 다음의 의무를 지닌다.<br>
+                       <span class="pl-4 block mt-1">1) 우리의 모임목적 달성을 위해서 최선의 노력을 하여야 한다.</span>
+                       <span class="pl-4 block mt-1">2) 우리의 모임 회칙 및 기타 의결사항을 준수해야 한다.</span>
+                    </p>
+                    <p><strong>4항 :</strong> 본회의 정원은 최대 30명으로 제한한다.</p>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-lg font-bold text-[#0F2027] border-b border-gray-100 pb-2">제 3 조 (운영위원 및 집행부)</h4>
+                    <p><strong>1항 (구성) :</strong><br>
+                    본 회의 운영위원은 회장 1명, 총무 1명, 재무 1명, 감사 1명, 상조이사 1명, 고문 2명으로 구성한다.<br>
+                    <span class="text-[#BF953F]">단) 총무, 재무를 제외한 운영위원은 의결권을 갖는다.</span><br>
+                    본 회의 집행부는 회장, 총무, 재무로 구성된다.</p>
+                    
+                    <p><strong>2항 (임기 임무) :</strong><br>
+                    - 본 회의 운영위원의 임기는 1년으로 한다.<br>
+                    <span class="text-[#BF953F] text-sm">(단, 임기는 정기총회 의결정족수 ⅔ 이상의 찬성시 1회에 한하여 연장할 수 있다)</span><br>
+                    - 모임의 목적 달성을 위하여 적극적으로 성실한 자세로 임무를 수행하며 운영위원 및 집행부의 임무는 다음과 같다.<br>
+                    <span class="pl-4 block mt-1">1) 회장 : 회장은 본회를 대표하여 운영상 일체의 모든 책임을 진다.</span>
+                    <span class="pl-4 block mt-1">2) 총무 : 총무는 회장과 함께 회를 잘 보좌한다.</span>
+                    <span class="pl-4 block mt-1">3) 재무 : 모임의 회비를 관리하며, 회비의 수입 및 지출 내용을 정기모임 후 7일 내에 단톡방에 공지하여 재정의 투명성을 높이며, 모든 지출은 회장 및 총무와 협의 후 집행한다.</span>
+                    <span class="pl-4 block mt-1">4) 상조이사 : 회원들의 애·경사의 내용을 회원들에게 알린다.</span>
+                    <span class="pl-4 block mt-1">5) 감사 : 감사는 회비와 관련 수입과 지출 및 집행에 관한 회계 전반의 업무와 모임 운영에 대한 실태를 감사한다.</span>
+                    <span class="pl-4 block mt-1">6) 고문 : 운영위원으로써 의결권 행사와 모임이 잘 운영 될 수 있도록 고문으로써 조언한다.</span>
+                    </p>
+
+                    <p><strong>3항 (선출) :</strong><br>
+                    운영위원의 선출은 1년 정기총회에서 참석 인원 과반수 다수결로 결정한다.<br>
+                    회장은 총무와 재무를 직권으로 지명하여 집행부를 구성한다.</p>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-lg font-bold text-[#0F2027] border-b border-gray-100 pb-2">제 4 조 (회의 및 행사)</h4>
+                    <p><strong>1항 (정기총회) :</strong> 매년 4월 둘째 월요일 오후 6시 30분에 정기총회를 개최한다.</p>
+                    <p><strong>2항 (정기모임) :</strong> 매월 둘째 월요일 오후 6시 30분 결정된 장소에서 정기모임을 한다.</p>
+                    <p><strong>3항 (행사, 임시회의) :</strong> 하계 모임과 송년 모임은 운영 위원회에서 결정하여 개최한다.</p>
+                    <p><strong>4항 (의결) :</strong><br>
+                    제이비클럽은 정기총회에서 다음 사항을 의결한다.<br>
+                    <span class="text-gray-500 pl-2 block mt-1">● 회칙개정 &nbsp; ● 결산보고 및 예산 편성 &nbsp; ● 업무보고 및 계획 승인 &nbsp; ● 임원선출</span><br>
+                    1) 의사정족수는 모임 회원의 1/2로 정한다.<br>
+                    2) 의결정족수는 참석인원의 3분의 2 이상의 찬성으로 한다.</p>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-lg font-bold text-[#0F2027] border-b border-gray-100 pb-2">제 5 조 (회비 및 관리)</h4>
+                    <p><strong>1항 :</strong> 월 회비 30,000원을 매월 모임 당일까지 모임통장에 입금한다.<br>
+                    입회비는 20만 원으로 정한다. 추후 운영위원회에서 조정할 수 있다.<br>
+                    <span class="text-[#BF953F] block mt-1">- 단> 입회비는 모임 당월, 모임 당일 까지 회비와 함께 입금한다.</span>
+                    <span class="text-[#BF953F] block mt-1">- 단> 총무, 재무는 직무 수행기간 동안은 월회비 50% 면제된다.</span>
+                    </p>
+                    <p><strong>2항 :</strong> 회비는 운영 전반에 관하여 지출한다. (상조 : 애경사 등)</p>
+                    <p><strong>3항 :</strong> 애경사 대상은 회원의 직계 가족으로 한다. ("애사는 장인, 장모, 시부, 시모 포함")<br>
+                    1) 애사 : 모임에서 화환과 조의금 20만원을 지급한다.<br>
+                    2) 경사 : 회원 본인 자녀 경사시(결혼) 화환과 20만원을 지급한다.</p>
+                    <p><strong>4항 (애경사 회원 개인 지출) :</strong><br>
+                    1) 애경사 : 회원은 애경사 참석 시 개별적으로 경조금(개인 봉투)을 전달한다.</p>
+                    <p><strong>5항 :</strong> 본 회의 탈퇴시 기 납부된 입회비 및 회비는 반환되지 않는다.</p>
+                    <p><strong>6항 :</strong> 회비(통장)는 재무가 맡으며 회장 및 총무와 협의 후 재무가 지출한다.</p>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-lg font-bold text-[#0F2027] border-b border-gray-100 pb-2">제 6 조 (상벌사항)</h4>
+                    <p><strong>1항 :</strong> 본 회의에 명예를 훼손하고 운영에 지장을 초래하는 문제가 발생 시 회원의 과반수 이상 찬성시 제명 조치 할 수 있다.</p>
+                    <p><strong>2항 :</strong> 모임 회비 3회 연체시 운영위원회에서 제명 조치 할 수 있다.</p>
+                    <p><strong>3항 :</strong> 정당한 사유 없이 4회 이상 정기모임 불참 시 회원의 동의와 본인 의사를 통해 제명 시킬 수 있다.</p>
+                    <p><strong>4항 :</strong> 기 탈퇴 회원중 회원자격 복권을 희망하는 분에 한하여 "집행부"에서 복권 시킬 수 있다.</p>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-lg font-bold text-[#0F2027] border-b border-gray-100 pb-2">제 7 조 (회칙개정)</h4>
+                    <p>회칙 개정은 집행부의 요구와 회원 과반수 이상의 요구가 있을 시 즉시 수정하여 모임의 발전을 위하여 개정 시행 할 수 있다.</p>
+                </div>
+
+                <!-- Addendum Box -->
+                <div class="bg-gray-50 border-l-4 border-[#BF953F] p-6 rounded-r-lg mt-8 shadow-inner space-y-4">
+                    <div>
+                        <h4 class="text-base font-bold text-[#0F2027] mb-2">■ 부칙 1항 : 운영위원회 명단</h4>
+                        <p class="text-gray-700 leading-relaxed">회장 김윤정, 총무 박상민, 재무 안인회, 감사 &nbsp;&nbsp;&nbsp;, 상조이사 최종현, 고문: 권충택, 김영호</p>
+                    </div>
+                    <div class="border-t border-gray-200 pt-3">
+                        <h4 class="text-base font-bold text-[#0F2027] mb-2">■ 부칙 2항 : 가입문의</h4>
+                        <p class="text-gray-700 font-mono">010-3680-8902 / aih8902@naver.com</p>
+                    </div>
+                    <div class="border-t border-gray-200 pt-3">
+                        <h4 class="text-base font-bold text-[#0F2027] mb-2">■ 부칙 3항 : 회비납부</h4>
+                        <p class="text-gray-700 font-mono font-medium tracking-wide">☞ 카카오뱅크 3333-02-5063424 안인회(재무)</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Logo Image Fallback handling (No inline onerror)
+            const mainLogo = document.getElementById('main-logo');
+            const fallbackLogo = document.getElementById('fallback-logo');
+            
+            if(mainLogo) {
+                const handleLogoError = () => {
+                    mainLogo.style.display = 'none';
+                    if(fallbackLogo) fallbackLogo.classList.remove('hidden');
+                };
+
+                // 브라우저가 스크립트를 실행하기 전에 이미 로딩 실패(엑스박스)가 완료된 경우를 처리합니다.
+                if (mainLogo.complete && mainLogo.naturalHeight === 0) {
+                    handleLogoError();
+                } else {
+                    // 그렇지 않은 경우 정상적으로 에러 이벤트를 대기합니다.
+                    mainLogo.addEventListener('error', handleLogoError);
+                }
+            }
+
+            // 2. HTML Download functionality
+            const downloadBtn = document.getElementById('downloadBtn');
+            if(downloadBtn) {
+                downloadBtn.addEventListener('click', () => {
+                    const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+                    const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+                    const url = URL.createObjectURL(blob);
+                    
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = "jbclub_homepage.html";
+                    document.body.appendChild(a);
+                    a.click();
+                    
+                    setTimeout(() => {
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                    }, 100);
+                });
+            }
+
+            // 3. Modal Logic
+            const modal = document.getElementById('rulesModal');
+            const openBtn = document.getElementById('openRulesBtn');
+            const closeBtn = document.getElementById('closeModalBtn');
+            const overlay = document.getElementById('modalOverlay');
+
+            const openModal = () => {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            };
+
+            const closeModal = () => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            };
+
+            if(openBtn) openBtn.addEventListener('click', openModal);
+            if(closeBtn) closeBtn.addEventListener('click', closeModal);
+            if(overlay) overlay.addEventListener('click', closeModal);
+
+            // Close modal on Escape key press
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const headerOffset = 80;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+  
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
